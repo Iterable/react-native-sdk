@@ -56,6 +56,33 @@ Iterable's React Native SDK relies on:
       use_frameworks! :linkage => :dynamic
       ```
     - **Xcode 27:** `run-ios` needs `@react-native-community/cli` **20.2.0+** so it opens Device Hub (`DeviceHub.app`) instead of `Simulator.app`. `xcode-select` must point at the Xcode you are using when more than one version is installed. Xcode 27 also refuses CocoaPods resource-bundle targets below iOS **15.0** (this SDK's `IterableSDKResources` bundle still inherits **12.0** from Iterable-iOS-SDK, including **6.7.5** pinned by RN **3.2.0**). Lift generated Pods targets to **15.1** in the app `Podfile` `post_install` — see this repo's `example/ios/Podfile`. That is a **host** workaround until Iterable's iOS SDK publishes a ≥ 15.1 minimum and this SDK depends on it. It does not change the published Iterable iOS support range.
+    - **Push completion handlers (through at least Iterable-iOS-SDK 6.7.5):** Pass **`nil`** for `IterableAppIntegration`'s completion-handler parameter (as Iterable's native iOS SDK docs describe for passing a nil value) and call the system completion handler yourself—for example `completionHandler(.noData)` on the fetch path and `completionHandler()` on the notification-response path. If the native SDK is not initialized, `IterableAppIntegration` does not invoke a handler you pass in; calling the system handler yourself satisfies iOS either way. When the SDK is initialized, the native integration completes any handler you pass on the same synchronous timing as calling it yourself right after forwarding with `nil`, so this pattern is safe whether or not the SDK is initialized.
+
+      ```swift
+      func application(
+        _ application: UIApplication,
+        didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+        fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+      ) {
+        IterableAppIntegration.application(
+          application,
+          didReceiveRemoteNotification: userInfo,
+          fetchCompletionHandler: nil)
+        completionHandler(.noData)
+      }
+
+      func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+      ) {
+        IterableAppIntegration.userNotificationCenter(
+          center,
+          didReceive: response,
+          withCompletionHandler: nil)
+        completionHandler()
+      }
+      ```
 
 - **Android**
     - [`minSdkVersion` 21+, `compileSdkVersion` 31+](https://medium.com/androiddevelopers/picking-your-compilesdkversion-minsdkversion-targetsdkversion-a098a0341ebd)
