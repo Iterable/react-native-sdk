@@ -1,4 +1,4 @@
-## 4.0.0
+## Unreleased
 
 ### Breaking changes
 
@@ -9,6 +9,10 @@
   - `#import <IterableSDK/IterableSDK-Swift.h>` no longer resolves in Objective-C++ (`.mm`) files. Call the SDK from Swift or from an Objective-C (`.m`) file with `@import IterableSDK;`.
   - A Notification Service Extension that uses `pod 'Iterable-iOS-AppExtensions'` keeps working, but stays on 6.7.5 forever. To have it follow the iOS SDK version this SDK pins in future releases, remove the pod and add the `IterableAppExtensions` product of `https://github.com/Iterable/iterable-swift-sdk` to the extension target in Xcode, with a dependency rule that allows that version (for example, **Up to Next Major Version** from `6.0.0`). Xcode resolves one version of the package for the whole workspace.
   - Expo: update `@iterable/expo-plugin` to the release whose peer range includes `^4.0.0`. Earlier plugin versions fail to build `ExpoAdapterIterable` with `no such module 'IterableSDK'`.
+
+## 4.0.0
+
+### Breaking changes
 
 - Inbox HTML messages no longer forward unknown `iterable://` links to `urlHandler`. `iterable://` is reserved for `iterable://delete` and `iterable://dismiss`. Any other `iterable://` link closes the message and calls no handler. Use `action://name` for custom actions (`customActionHandler`) and your app's own scheme for deep links (`urlHandler`). In inbox messages, `http(s)` links open with `Linking.openURL` and do not call `urlHandler`.
 
