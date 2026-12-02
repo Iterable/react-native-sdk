@@ -46,6 +46,10 @@ example/ios/Pods
 Gemfile.lock
 Podfile.lock
 
+# Swift Package Manager
+#
+Package.resolved
+
 # Ruby
 example/vendor/
 

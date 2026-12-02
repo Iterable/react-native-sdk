@@ -5,8 +5,6 @@
   #import <string>
 #endif
 
-#import <IterableSDK/IterableSDK.h>
-
 // Forward-declare the Swift protocols/enum used in the Swift header
 // to avoid compiler errors.
 @protocol IterableInAppDelegate;
