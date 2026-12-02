@@ -16,8 +16,13 @@ Pod::Spec.new do |s|
   s.source_files = "ios/**/*.{h,m,mm,cpp,swift}"
   s.private_header_files = "ios/**/*.h"
 
-  # Load Iterables iOS SDK as a dependency
-  s.dependency "Iterable-iOS-SDK", "6.7.5"
+  # Load Iterable's iOS SDK through Swift Package Manager. CocoaPods trunk is
+  # read-only, so 6.7.5 is the last Iterable-iOS-SDK release published there.
+  spm_dependency(s,
+    url: "https://github.com/Iterable/iterable-swift-sdk.git",
+    requirement: { kind: "exactVersion", version: "6.7.5" },
+    products: ["IterableSDK"]
+  )
 
   # Basic Swift support
   s.pod_target_xcconfig = {
