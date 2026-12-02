@@ -3,6 +3,7 @@
 ### Breaking changes
 
 - iOS: the SDK now installs Iterable's iOS SDK through Swift Package Manager instead of the `Iterable-iOS-SDK` pod, because CocoaPods trunk is read-only and 6.7.5 is the last version published there (SDK-873). The podspec uses React Native's `spm_dependency` helper (React Native 0.75+, within this SDK's 0.77+ requirement) and still pins iOS SDK 6.7.5 exactly, so `pod install` keeps working as before and Xcode resolves `https://github.com/Iterable/iterable-swift-sdk.git` from GitHub.
+  - iOS builds now require Xcode 26 or later. Xcode 16 adds the Swift package's object to the static `Iterable-React-Native-SDK` pod twice, so the app link fails with duplicate `IterableSDK` symbols.
   - Remove any `pod 'Iterable-iOS-SDK'` lines from your app targets in your `Podfile`. Keeping them fails the build with `Redefinition of module 'IterableSDK'`.
   - `use_frameworks! :linkage => :dynamic` is no longer required. Static libraries, static frameworks, and dynamic frameworks all work, and both the New and Legacy Architecture work.
   - `#import <IterableSDK/IterableSDK-Swift.h>` no longer resolves in Objective-C++ (`.mm`) files. Call the SDK from Swift or from an Objective-C (`.m`) file with `@import IterableSDK;`.

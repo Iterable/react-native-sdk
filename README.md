@@ -48,7 +48,7 @@ Iterable's React Native SDK relies on:
     - [React Native WebView 13+](https://github.com/react-native-webview/react-native-webview)
 
 - **iOS**
-    - Xcode 12+
+    - Xcode 26+. Xcode 16 links the Swift package's `IterableSDK.o` into the static `Iterable-React-Native-SDK` pod twice, which fails the app link with duplicate `IterableSDK` symbols.
     - [Deployment target 13.4+](https://help.apple.com/xcode/mac/current/#/deve69552ee5)
     - [Iterable's iOS SDK](https://github.com/Iterable/iterable-swift-sdk), installed through Swift Package Manager. `pod install` adds the `iterable-swift-sdk` package to the Pods project with React Native's `spm_dependency` helper, so Xcode needs network access to GitHub to resolve it. CocoaPods trunk is read-only, so `Iterable-iOS-SDK` **6.7.5** is the last version published there.
     - **Podfile Configuration**: Static libraries (the React Native default), `use_frameworks! :linkage => :static`, and `use_frameworks! :linkage => :dynamic` all work. `pod install` prints an `[SPM] WARNING!!!` about static linking unless `USE_FRAMEWORKS=dynamic`; the SDK is linked once, so the warning does not apply. Remove any `pod 'Iterable-iOS-SDK'` lines from your app targets; keeping them fails the build with `Redefinition of module 'IterableSDK'`.
