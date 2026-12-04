@@ -29,6 +29,7 @@ class MainActivity : ReactActivity() {
    */
   override fun onCreate(savedInstanceState: Bundle?) {
     IterableApi.setContext(this)
+    setTheme(R.style.AppTheme)
     // Call super.onCreate with null to prevent savedInstanceState restoration issues
     super.onCreate(null)
   }
