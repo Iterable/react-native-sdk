@@ -23,6 +23,9 @@ jobs:
         run: |
           yarn test --coverage --coverageReporters json-summary
 
+      - name: Run example splash tests
+        run: yarn workspace @iterable/react-native-sdk-example test
+
       - name: Test coverage comment
         id: coverageComment
         uses: MishaKav/jest-coverage-comment@main
