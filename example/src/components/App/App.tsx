@@ -1,7 +1,7 @@
 /* eslint-disable react-native/split-platform-components */
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useEffect } from 'react';
-import { PermissionsAndroid, Platform } from 'react-native';
+import { PermissionsAndroid, Platform, StyleSheet, View } from 'react-native';
 
 import { Route } from '../../constants/routes';
 import { useIterableApp } from '../../hooks/useIterableApp';
@@ -47,7 +47,11 @@ const requestNotificationPermission = async () => {
   }
 };
 
-export const App = () => {
+type AppProps = {
+  onFirstScreenReady?: () => void;
+};
+
+export const App = ({ onFirstScreenReady }: AppProps) => {
   const { isLoggedIn } = useIterableApp();
 
   useEffect(() => {
@@ -55,22 +59,30 @@ export const App = () => {
   }, []);
 
   return (
-    <Stack.Navigator>
-      {isLoggedIn ? (
-        <Stack.Screen
-          name={Route.Main}
-          component={Main}
-          options={{ headerShown: false }}
-        />
-      ) : (
-        <Stack.Screen
-          name={Route.Login}
-          component={Login}
-          options={{ headerShown: false }}
-        />
-      )}
-    </Stack.Navigator>
+    <View style={styles.root} onLayout={onFirstScreenReady}>
+      <Stack.Navigator>
+        {isLoggedIn ? (
+          <Stack.Screen
+            name={Route.Main}
+            component={Main}
+            options={{ headerShown: false }}
+          />
+        ) : (
+          <Stack.Screen
+            name={Route.Login}
+            component={Login}
+            options={{ headerShown: false }}
+          />
+        )}
+      </Stack.Navigator>
+    </View>
   );
 };
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+});
 
 export default App;
