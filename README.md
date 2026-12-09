@@ -1,4 +1,8 @@
-![Iterable logo](./images/Iterable-Logo.png "Iterable Logo")
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./images/iterable-logo-light.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./images/iterable-logo-dark.svg">
+  <img src="./images/iterable-logo-dark.svg" alt="Iterable logo" width="300">
+</picture>
 
 # Iterable's React Native SDK
 
