@@ -24,9 +24,9 @@ export const DEFAULT_LOGGING_ENABLED = true;
  * // This log will show in the developer console
  * IterableLogger.log('I will be shown.');
  *
- * Iterable.loggingEnabled = false;
+ * IterableLogger.loggingEnabled = false;
  *
- * // This log will show in the developer console
+ * // This log will NOT show in the developer console
  * IterableLogger.log('I will NOT be shown.');
  *
  * ```
