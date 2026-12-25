@@ -134,7 +134,7 @@ export class IterableInAppManager {
   }
 
   /**
-   * Set the read status of specified in-app message.
+   * Set the read status of the specified in-app message.
    *
    * @param message - The message for which to set the status.
    * @param read - Whether the in-app message was read.
