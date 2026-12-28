@@ -17,8 +17,36 @@ import type { IterableAuthResponse } from './IterableAuthResponse';
  * An IterableConfig object is passed into the static initialize method on the
  * Iterable class when initializing the SDK.
  *
+ * You can construct an empty config and assign properties, or pass an options
+ * bag to the constructor. Omitted bag keys keep their defaults.
+ *
+ * @example
+ * ```typescript
+ * const config = new IterableConfig({
+ *   logLevel: IterableLogLevel.info,
+ *   autoPushRegistration: false,
+ *   urlHandler: (url, context) => false,
+ * });
+ * Iterable.initialize('<YOUR_API_KEY>', config);
+ * ```
+ *
  */
 export class IterableConfig {
+  /**
+   * @param options - Optional initial values for config fields. Omitted keys and
+   * keys set to `undefined` leave the field at its default.
+   */
+  constructor(options?: IterableConfigOptions) {
+    if (options === undefined) {
+      return;
+    }
+    Object.assign(
+      this,
+      Object.fromEntries(
+        Object.entries(options).filter(([, value]) => value !== undefined)
+      )
+    );
+  }
   /**
    * The name of the Iterable push integration that will send push notifications to your app.
    *
@@ -658,3 +686,9 @@ export class IterableConfig {
     };
   }
 }
+
+/**
+ * Options accepted by {@link IterableConfig}'s constructor. Each key matches a
+ * public config field; all keys are optional.
+ */
+export type IterableConfigOptions = Partial<Omit<IterableConfig, 'toDict'>>;

@@ -12,6 +12,7 @@ export {
   IterableEdgeInsets,
   IterableLogger,
 } from './core/classes';
+export type { IterableConfigOptions } from './core/classes/IterableConfig';
 export {
   IterableActionSource,
   IterableAuthFailureReason,
