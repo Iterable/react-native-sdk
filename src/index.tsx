@@ -32,6 +32,9 @@ export type {
   IterableDecryptionFailure,
   IterableEdgeInsetDetails,
   IterableIdentityResolution,
+  IterableJsonArray,
+  IterableJsonDict,
+  IterableJsonValue,
   IterableRetryPolicy,
 } from './core/types';
 export {

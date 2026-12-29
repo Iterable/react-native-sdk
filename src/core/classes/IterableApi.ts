@@ -13,6 +13,7 @@ import type { IterableCommerceItem } from './IterableCommerceItem';
 import { IterableConfig } from './IterableConfig';
 import { IterableLogger } from './IterableLogger';
 import type { IterableEmbeddedMessage } from '../../embedded/types/IterableEmbeddedMessage';
+import type { IterableJsonDict } from '../types/IterableJsonDict';
 
 /**
  * Contains functions that directly interact with the native layer.
@@ -179,10 +180,13 @@ export class IterableApi {
   /**
    * Save data to the current user's Iterable profile.
    *
-   * @param dataFields - The data fields to update
+   * @param dataFields - JSON-serializable fields to store on the user profile (nested objects and arrays allowed)
    * @param mergeNestedObjects - Whether to merge nested objects
    */
-  static updateUser(dataFields: unknown, mergeNestedObjects: boolean) {
+  static updateUser(
+    dataFields: IterableJsonDict | undefined,
+    mergeNestedObjects: boolean
+  ) {
     IterableLogger.log('updateUser: ', dataFields, mergeNestedObjects);
     return RNIterableAPI.updateUser(dataFields, mergeNestedObjects);
   }
@@ -212,7 +216,7 @@ export class IterableApi {
    * @param templateId - The template ID
    * @param messageId - The message ID
    * @param appAlreadyRunning - Whether the app is already running
-   * @param dataFields - The data fields to track
+   * @param dataFields - JSON-serializable fields to store on the push open event (nested objects and arrays allowed)
    */
   static trackPushOpenWithCampaignId({
     campaignId,
@@ -225,7 +229,7 @@ export class IterableApi {
     templateId: number;
     messageId: string | null | undefined;
     appAlreadyRunning: boolean;
-    dataFields?: unknown;
+    dataFields?: IterableJsonDict;
   }) {
     IterableLogger.log(
       'trackPushOpenWithCampaignId: ',
@@ -250,7 +254,7 @@ export class IterableApi {
    *
    * @param total - The total cost of the purchase
    * @param items - The items included in the purchase
-   * @param dataFields - The data fields to track
+   * @param dataFields - JSON-serializable fields to store on the purchase event (nested objects and arrays allowed)
    */
   static trackPurchase({
     total,
@@ -259,7 +263,7 @@ export class IterableApi {
   }: {
     total: number;
     items: IterableCommerceItem[];
-    dataFields?: unknown;
+    dataFields?: IterableJsonDict;
   }) {
     IterableLogger.log('trackPurchase: ', total, items, dataFields);
     return RNIterableAPI.trackPurchase(total, items, dataFields);
@@ -352,14 +356,14 @@ export class IterableApi {
    * it with data provided to the method call.
    *
    * @param name - The name of the event
-   * @param dataFields - The data fields to track
+   * @param dataFields - JSON-serializable fields to store on the custom event (nested objects and arrays allowed)
    */
   static trackEvent({
     name,
     dataFields,
   }: {
     name: string;
-    dataFields?: unknown;
+    dataFields?: IterableJsonDict;
   }) {
     IterableLogger.log('trackEvent: ', name, dataFields);
     return RNIterableAPI.trackEvent(name, dataFields);

@@ -13,6 +13,7 @@ import { IterableAuthResponseResult } from '../enums/IterableAuthResponseResult'
 import { IterableEventName } from '../enums/IterableEventName';
 import type { IterableAuthFailure } from '../types/IterableAuthFailure';
 import type { IterableDecryptionFailure } from '../types/IterableDecryptionFailure';
+import type { IterableJsonDict } from '../types/IterableJsonDict';
 import { callUrlHandler } from '../utils/callUrlHandler';
 import { IterableAction } from './IterableAction';
 import { IterableActionContext } from './IterableActionContext';
@@ -543,7 +544,7 @@ export class Iterable {
    * @param messageId - The ID of the message to associate with the push open
    * @param appAlreadyRunning - Whether or not the app was already running when
    * the push notification arrived
-   * @param dataFields - Information to store with the push open event
+   * @param dataFields - JSON-serializable information to store with the push open event
    *
    * @example
    * ```typescript
@@ -564,7 +565,7 @@ export class Iterable {
     templateId: number,
     messageId: string | undefined,
     appAlreadyRunning: boolean,
-    dataFields?: unknown
+    dataFields?: IterableJsonDict
   ) {
     IterableApi.trackPushOpenWithCampaignId({
       campaignId,
@@ -632,7 +633,7 @@ export class Iterable {
    *
    * @param total - The total cost of the purchase
    * @param items - The items included in the purchase
-   * @param dataFields - Descriptive data to store on the purchase event
+   * @param dataFields - JSON-serializable descriptive data to store on the purchase event
    *
    * @example
    * ```typescript
@@ -648,7 +649,7 @@ export class Iterable {
   static trackPurchase(
     total: number,
     items: IterableCommerceItem[],
-    dataFields?: unknown
+    dataFields?: IterableJsonDict
   ) {
     IterableLogger?.log('trackPurchase');
 
@@ -798,7 +799,7 @@ export class Iterable {
    * The eventType is set to "customEvent".
    *
    * @param name - The event name of the custom event
-   * @param dataFields - Descriptive data to store on the custom event
+   * @param dataFields - JSON-serializable descriptive data to store on the custom event
    *
    *  @example
    * ```typescript
@@ -811,7 +812,7 @@ export class Iterable {
    * );
    * ```
    */
-  static trackEvent(name: string, dataFields?: unknown) {
+  static trackEvent(name: string, dataFields?: IterableJsonDict) {
     IterableApi.trackEvent({ name, dataFields });
   }
 
@@ -826,7 +827,7 @@ export class Iterable {
    * overwrite their counterparts that already exist on the user's profile.
    * Otherwise, they are added.
    *
-   * @param dataFields - Data fields to store in user profile
+   * @param dataFields - JSON-serializable data fields to store on the user profile
    * @param mergeNestedObjects - Whether to merge top-level objects included in
    * dataFields with analogous, existing objects on the user profile (if `true`)
    * or overwrite them (if `false`).
@@ -855,7 +856,7 @@ export class Iterable {
    * **IMPORTANT**: `mergeNestedObjects` only works for data that is stored up to one level deep within an object (for example, `{mySettings:{mobile:true}}`). Note that `mergeNestedObjects` applies to objects, not arrays.
    */
   static updateUser(
-    dataFields: unknown | undefined,
+    dataFields: IterableJsonDict | undefined,
     mergeNestedObjects: boolean
   ) {
     IterableApi.updateUser(dataFields, mergeNestedObjects);
