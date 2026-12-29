@@ -102,17 +102,16 @@ export interface Spec extends TurboModule {
   setReadForMessage(messageId: string, read: boolean): void;
   setAutoDisplayPaused(autoDisplayPaused: boolean): void;
 
-  // Tracking
-  trackEvent(
-    name: string,
-    dataFields?: { [key: string]: string | number | boolean }
-  ): void;
+  // Tracking — `dataFields` is `unknown` (not a flat primitive dict): nested objects,
+  // arrays, and null are valid at runtime. Codegen maps `unknown` to
+  // GenericObjectTypeAnnotation, same as `CommerceItemSpec.dataFields`.
+  trackEvent(name: string, dataFields?: unknown): void;
   trackPushOpenWithCampaignId(
     campaignId: number,
     templateId: number | null,
     messageId: string,
     appAlreadyRunning: boolean,
-    dataFields?: { [key: string]: string | number | boolean }
+    dataFields?: unknown
   ): void;
   trackInAppOpen(messageId: string, location: number): void;
   trackInAppClick(
@@ -133,14 +132,11 @@ export interface Spec extends TurboModule {
   trackPurchase(
     total: number,
     items: Array<CommerceItemSpec>,
-    dataFields?: { [key: string]: string | number | boolean }
+    dataFields?: unknown
   ): void;
 
   // User data
-  updateUser(
-    dataFields: { [key: string]: string | number | boolean },
-    mergeNestedObjects: boolean
-  ): void;
+  updateUser(dataFields: unknown, mergeNestedObjects: boolean): void;
   updateEmail(email: string, authToken?: string): void;
 
   // Attribution

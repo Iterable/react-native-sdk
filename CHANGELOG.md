@@ -13,6 +13,8 @@
 
 ### Updates
 
+- Tightened `dataFields` on `Iterable.updateUser`, `Iterable.trackEvent`, `Iterable.trackPurchase`, and `Iterable.trackPushOpenWithCampaignId` to the exported `IterableJsonDict` type (nested objects, arrays, primitives, and `null` **inside** the bag). **Minor** TypeScript-only change; bridge behaviour is unchanged (SDK-573). Migration: call sites that passed `unknown` or `any` must assert or narrow explicitly; omit the optional `dataFields` argument (or pass `undefined`), not `null` — `null` is only valid as a JSON value within the object. Custom `interface` types without a string index signature do not assign to `IterableJsonDict`; use an object literal, `satisfies IterableJsonDict`, or a type assertion.
+- Loosened TurboModule `dataFields` on the same four native methods to `unknown` so codegen matches nested JSON already accepted at runtime (SDK-573).
 - Added optional placement IDs to `Iterable.embeddedManager.syncMessages()` so apps can sync embedded messages for specific placements only (SDK-751). When omitted, null, or empty, behavior matches the previous sync-all call.
   - **Android:** Scoped sync (`syncMessages([id, …])`) matches the pinned iterableapi behavior and may remove cached messages for placements not included in the sync response (SDK-798). iOS preserves unrequested placements. Prefer `syncMessages()` without placement IDs on Android until the native fix ships and the Android SDK pin is bumped.
 - Added `IterableInAppMessage.jsonOnly` so `inAppHandler` and in-app message fetches can distinguish JSON-only messages from HTML in-apps (SDK-750).

@@ -16,7 +16,7 @@ export const Commerce = () => {
     );
     const totalPrice = item.price;
     const purchaseItems = [purchasedItem];
-    const dataFields = null;
+    const dataFields = undefined;
 
     Iterable.trackPurchase(totalPrice, purchaseItems, dataFields);
 
