@@ -176,6 +176,11 @@ export const IterableAppProvider: FunctionComponent<
       };
 
       config.urlHandler = (url: string) => {
+        // iterable:// is reserved (case-insensitive); claim handled so callUrlHandler
+        // does not open the URL or fall through to route matching (SDK-633).
+        if (url.toLowerCase().startsWith('iterable://')) {
+          return true;
+        }
         const routeNames = [Route.Commerce, Route.Inbox, Route.User];
         for (const route of routeNames) {
           if (url.includes(route.toLowerCase())) {
@@ -194,7 +199,7 @@ export const IterableAppProvider: FunctionComponent<
         return true;
       };
 
-      config.allowedProtocols = ['app', 'iterable'];
+      config.allowedProtocols = ['app'];
 
       config.logLevel = IterableLogLevel.debug;
 
