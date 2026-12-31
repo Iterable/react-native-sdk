@@ -64,6 +64,10 @@ export class IterableConfig {
    * the app and return `true`. Otherwise, it should return `false` to have the web
    * browser open the URL.
    *
+   * The `iterable://` scheme is reserved for in-app delete and dismiss actions.
+   * Unknown `iterable://` links close the message without calling this handler.
+   * Do not add `iterable` to `allowedProtocols`.
+   *
    * @example
    * This example searches for URLs that contain product/, followed by more text. Upon finding this sequence of text, the code displays the appropriate screen and returns `true`. When it's not found, the app returns `false`.
    *
@@ -313,11 +317,17 @@ export class IterableConfig {
    * ```
    *
    * @remarks
-   * **IMPORTANT**: Iterable's React Native SDK handles https, action, itbl, and
-   * iterable links, regardless of the contents of this array. However, you must
-   * explicitly declare any other types of URL protocols you'd like the SDK to
-   * handle (otherwise, the SDK won't open them in the web browser or as deep
-   * links).
+   * **IMPORTANT**: `https` links are always allowed without listing them here.
+   * In-app `action://` and deprecated `itbl://` links invoke `customActionHandler`
+   * without allow-listing; that path does not apply to push Open URL on Android,
+   * where non-`https` URLs are checked against this array before they can reach
+   * `urlHandler`. Declare your app's own custom schemes (for example `myapp`)
+   * so allowed push Open URL actions can reach `urlHandler`.
+   *
+   * Do **not** include `iterable` in this array. The `iterable://` scheme is
+   * reserved for in-app `iterable://delete` and `iterable://dismiss` only. Other
+   * `iterable://` links close the message without navigation. In-app custom
+   * behavior uses `action://name` and `customActionHandler`, not `iterable://`.
    */
   allowedProtocols: string[] = [];
 

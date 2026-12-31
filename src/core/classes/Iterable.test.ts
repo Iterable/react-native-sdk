@@ -731,6 +731,33 @@ describe('Iterable', () => {
         expectedContext
       );
     });
+
+    it('should invoke customActionHandler with the action type from action://myaction (SDK-633)', () => {
+      const nativeEmitter = new NativeEventEmitter();
+      nativeEmitter.removeAllListeners(
+        IterableEventName.handleCustomActionCalled
+      );
+      const config = new IterableConfig();
+      config.logReactNativeSdkCalls = false;
+      config.customActionHandler = jest.fn(() => true);
+      Iterable.initialize('apiKey', config);
+
+      const actionName = 'myaction';
+      const actionDict = { type: actionName, data: '' };
+      const dict = {
+        action: actionDict,
+        context: {
+          action: actionDict,
+          source: IterableActionSource.inApp,
+        },
+      };
+      nativeEmitter.emit(IterableEventName.handleCustomActionCalled, dict);
+
+      expect(config.customActionHandler).toHaveBeenCalledWith(
+        expect.objectContaining({ type: actionName }),
+        expect.objectContaining({ source: IterableActionSource.inApp })
+      );
+    });
   });
 
   describe('handleAppLink', () => {

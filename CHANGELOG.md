@@ -1,3 +1,13 @@
+## Unreleased
+
+### Documentation
+
+- Document that `iterable://` is reserved for in-app delete and dismiss only,
+  that hosts should not allow-list `iterable` in `IterableConfig.allowedProtocols`,
+  and that in-app custom behavior uses `action://name` with `customActionHandler`
+  (SDK-633). Updated README, TypeDoc on `IterableConfig`, and the example app
+  `urlHandler` / `allowedProtocols`.
+
 ## 4.0.0
 
 ### Breaking changes

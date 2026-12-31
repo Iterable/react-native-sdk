@@ -141,6 +141,27 @@ To learn more about the SDK, read:
 - [In-App Messages](https://support.iterable.com/hc/articles/360045714172)
 - [Migrating to Iterable's React Native SDK](https://support.iterable.com/hc/articles/360046134931)
 
+### Reserved `iterable://` links and push Open URL
+
+The `iterable://` scheme is **not** a deep link into your app. Native in-app
+handling reserves it for `iterable://delete` (delete or consume the message)
+and `iterable://dismiss` (close without deleting). Any other `iterable://` link
+closes the message without calling `urlHandler` or `customActionHandler`.
+
+- **In-app custom behavior:** use `action://myaction` (or deprecated `itbl://`)
+  so the native SDK invokes `customActionHandler` with `myaction`.
+- **`allowedProtocols`:** list your own app schemes (for example `myapp`). Do
+  **not** add `iterable`; doing so can let push Open URL actions reach
+  `urlHandler` for `iterable://` URLs, which is not a supported navigation
+  pattern.
+- **Push Open URL (Android):** prefer `https://example.com/...` for navigation.
+  Use a named **custom action** (not `action://` in the Open URL field) when you
+  need custom behavior on tap. In-app `action://` links are handled by a
+  different native path than push Open URL.
+
+Inbox HTML messages follow the same reserved `iterable://` rules; see the
+4.0.0 changelog.
+
 ## Example project
 
 For sample code, take a look at the following project:
