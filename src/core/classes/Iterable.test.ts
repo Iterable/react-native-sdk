@@ -2423,6 +2423,74 @@ describe('Iterable', () => {
   });
 
   describe('re-initialization', () => {
+    it('should not invoke inAppHandler assigned after init when it was omitted at initialize', () => {
+      const nativeEmitter = new NativeEventEmitter();
+      nativeEmitter.removeAllListeners(IterableEventName.handleInAppCalled);
+
+      const config = new IterableConfig();
+      config.logReactNativeSdkCalls = false;
+      Iterable.initialize('apiKey', config);
+
+      expect(
+        nativeEmitter.listenerCount(IterableEventName.handleInAppCalled)
+      ).toBe(0);
+
+      config.inAppHandler = jest.fn(() => IterableInAppShowResponse.show);
+
+      const messageDict = {
+        messageId: '1234',
+        campaignId: 4567,
+        trigger: { type: 0 },
+        createdAt: new Date().toISOString(),
+        expiresAt: new Date().toISOString(),
+        saveToInbox: false,
+        inboxMetadata: undefined,
+        customPayload: undefined,
+        read: false,
+        priorityLevel: 0,
+      };
+      nativeEmitter.emit(IterableEventName.handleInAppCalled, messageDict);
+
+      expect(config.inAppHandler).not.toHaveBeenCalled();
+      expect(MockRNIterableAPI.setInAppShowResponse).not.toHaveBeenCalled();
+    });
+
+    it('should invoke an inAppHandler replaced on the same config object without re-initialize', () => {
+      const nativeEmitter = new NativeEventEmitter();
+      nativeEmitter.removeAllListeners(IterableEventName.handleInAppCalled);
+
+      const config = new IterableConfig();
+      config.logReactNativeSdkCalls = false;
+      const originalHandler = jest.fn(() => IterableInAppShowResponse.show);
+      config.inAppHandler = originalHandler;
+      Iterable.initialize('apiKey', config);
+
+      const replacementHandler = jest.fn(() => IterableInAppShowResponse.skip);
+      config.inAppHandler = replacementHandler;
+
+      const messageDict = {
+        messageId: '1234',
+        campaignId: 4567,
+        trigger: { type: 0 },
+        createdAt: new Date().toISOString(),
+        expiresAt: new Date().toISOString(),
+        saveToInbox: false,
+        inboxMetadata: undefined,
+        customPayload: undefined,
+        read: false,
+        priorityLevel: 0,
+      };
+      nativeEmitter.emit(IterableEventName.handleInAppCalled, messageDict);
+
+      expect(originalHandler).not.toHaveBeenCalled();
+      expect(replacementHandler).toHaveBeenCalledWith(
+        expect.any(IterableInAppMessage)
+      );
+      expect(MockRNIterableAPI.setInAppShowResponse).toHaveBeenCalledWith(
+        IterableInAppShowResponse.skip
+      );
+    });
+
     it('should not duplicate event listeners when initialize is called multiple times', () => {
       // sets up event emitter
       const nativeEmitter = new NativeEventEmitter();

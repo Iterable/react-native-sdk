@@ -17,6 +17,32 @@ import type { IterableAuthResponse } from './IterableAuthResponse';
  * An IterableConfig object is passed into the static initialize method on the
  * Iterable class when initializing the SDK.
  *
+ * @remarks
+ * **Handler and callback wiring is fixed at `Iterable.initialize`.** Assign
+ * `urlHandler`, `customActionHandler`, `inAppHandler`, `authHandler`, and
+ * other callbacks on the config object **before** calling `initialize`. At
+ * init, `toDict()` sends `*Present` flags to native code; native will not
+ * emit bridge events for a handler that was absent on that call, even if you
+ * assign the property later. To register a handler that was missing, or to
+ * replace closures that captured stale values (for example navigation from an
+ * earlier render), call `Iterable.initialize` again with an updated config.
+ *
+ * On the JavaScript side, `initialize` removes existing `NativeEventEmitter`
+ * listeners and registers new ones from the current config. Calling
+ * `initialize` again with handlers set does not stack duplicate JS listeners.
+ *
+ * If you mutate a callback on the **same** `Iterable.savedConfig` instance
+ * after init, an already-registered listener invokes the function currently on
+ * that object. That does not update native `*Present` flags; events native
+ * never forwards still will not reach JS until you re-initialize.
+ *
+ * **Native re-initialize:** Android and iOS may register additional native
+ * observers when `initialize` runs more than once in one process without
+ * removing prior registrations. In-app handler invocations were not duplicated
+ * in runtime testing on SDK 4.0.0, but inbox and embedded paths were not
+ * exhaustively probed. Treat duplicate native registration as a residual risk
+ * until native paired remove calls exist.
+ *
  */
 export class IterableConfig {
   /**
