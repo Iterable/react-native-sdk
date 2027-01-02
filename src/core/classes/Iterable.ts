@@ -148,6 +148,13 @@ export class Iterable {
    * for your application
    * @param config - Configuration object for the SDK
    *
+   * @remarks
+   * Set config handlers and callbacks before this call. To change which
+   * handlers are active, or to refresh closures (for example after navigation
+   * changes), call `initialize` again with a new or updated `IterableConfig`.
+   * See {@link IterableConfig} for init-time wiring, `*Present` flags, and
+   * same-object handler mutation.
+   *
    * @example
    * Initializing the app could look like this:
    * ```typescript

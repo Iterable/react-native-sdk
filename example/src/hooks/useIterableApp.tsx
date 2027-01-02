@@ -149,6 +149,10 @@ export const IterableAppProvider: FunctionComponent<
 
   const initialize = useCallback(
     (navigation: Navigation) => {
+      // Iterable wires handlers at Iterable.initialize — set them on this config
+      // before that call. urlHandler closes over `navigation` here; to change
+      // handlers or refresh closures, call this initialize() again (do not
+      // assign handlers on the config after init and expect native to pick them up).
       logout();
 
       const config = new IterableConfig();
